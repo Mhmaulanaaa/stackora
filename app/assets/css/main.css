@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "./tokens.css";
+
+@theme static {
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--stackora-background);
+    color: var(--stackora-text);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    transition:
+        background-color 200ms ease,
+        color 200ms ease;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: #a7f3d0;
+    color: #064e3b;
+}
+
+
+/* STACKORA BACKGROUND GRID */
+
+.stackora-grid {
+    background-image:
+        linear-gradient(to right,
+            var(--stackora-border) 1px,
+            transparent 1px),
+        linear-gradient(to bottom,
+            var(--stackora-border) 1px,
+            transparent 1px);
+
+    background-size: 48px 48px;
+
+    mask-image:
+        linear-gradient(to bottom,
+            black,
+            transparent 85%);
+
+    -webkit-mask-image:
+        linear-gradient(to bottom,
+            black,
+            transparent 85%);
+}
