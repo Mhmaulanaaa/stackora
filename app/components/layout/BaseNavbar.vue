@@ -1,10 +1,17 @@
 <script setup lang="ts">
 import BaseThemeToggle from "../base/BaseThemeToggle.vue";
+
+const route = useRoute();
+
 const navigation = [
   { label: "Explore", to: "/explore" },
   { label: "Categories", to: "/categories" },
   { label: "About", to: "/about" },
 ];
+
+const isActive = (path: string) => {
+  return route.path === path || route.path.startsWith(`${path}/`);
+};
 </script>
 
 <template>
@@ -32,9 +39,21 @@ const navigation = [
             v-for="item in navigation"
             :key="item.to"
             :to="item.to"
-            class="text-sm font-medium text-[var(--stackora-text-muted)] transition-colors hover:text-[var(--stackora-primary)]"
+            :aria-current="isActive(item.to) ? 'page' : undefined"
+            class="relative py-2 text-sm font-semibold transition-colors duration-200"
+            :class="
+              isActive(item.to)
+                ? 'text-emerald-600 dark:text-emerald-400'
+                : 'text-[var(--stackora-text-muted)] hover:text-emerald-600 dark:hover:text-emerald-400'
+            "
           >
             {{ item.label }}
+
+            <!-- ACTIVE UNDERLINE -->
+            <span
+              class="absolute -bottom-[1px] left-0 h-0.5 w-full origin-center rounded-full bg-emerald-600 transition-transform duration-300 dark:bg-emerald-400"
+              :class="isActive(item.to) ? 'scale-x-100' : 'scale-x-0'"
+            />
           </NuxtLink>
         </nav>
 
@@ -51,7 +70,13 @@ const navigation = [
             Sign In
           </UButton>
 
-          <UButton to="/register" color="primary" class="hidden sm:inline-flex">
+          <UButton
+            to="/register"
+            color="primary"
+            size="lg"
+            trailing-icon="i-lucide-arrow-right"
+            class="stackora-button hidden px-5 sm:inline-flex"
+          >
             Get Started
           </UButton>
 

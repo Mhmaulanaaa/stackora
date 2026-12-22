@@ -1,4 +1,8 @@
 <script setup lang="ts">
+const router = useRouter();
+
+const searchQuery = ref("");
+
 const technologies = [
   "HTML",
   "Vue",
@@ -8,6 +12,24 @@ const technologies = [
   "TypeScript",
   "Tailwind CSS",
 ];
+
+const handleSearch = () => {
+  const keyword = searchQuery.value.trim();
+
+  router.push({
+    path: "/explore",
+    query: keyword ? { q: keyword } : {},
+  });
+};
+
+const exploreTechnology = (technology: string) => {
+  router.push({
+    path: "/explore",
+    query: {
+      technology,
+    },
+  });
+};
 </script>
 
 <template>
@@ -17,20 +39,21 @@ const technologies = [
       class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.12),transparent_60%)]"
     />
 
-    <div class="stackora-grid absolute inset-0 -z-10 opacity-40" />
+    <div class="stackora-grid pointer-events-none absolute inset-0 -z-10 opacity-40" />
 
     <UContainer>
       <div class="mx-auto max-w-5xl py-20 text-center md:py-28">
         <!-- ANNOUNCEMENT -->
         <NuxtLink
           to="/explore"
-          class="mb-8 inline-flex items-center gap-2 rounded-full border border-[var(--stackora-border)] bg-[var(--stackora-surface)] px-4 py-2 text-xs font-medium shadow-sm transition hover:border-emerald-500/50"
+          class="mb-8 inline-flex items-center gap-2 rounded-full border border-[var(--stackora-border)] bg-[var(--stackora-surface)] px-4 py-2 text-xs font-medium shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-emerald-500/50 hover:shadow-md"
         >
           <UBadge color="success" size="xs">NEW</UBadge>
-
-          Discover curated digital products
-
-          <UIcon name="i-lucide-arrow-up-right" />
+          <span>Discover curated digital products</span>
+          <UIcon
+            name="i-lucide-arrow-up-right"
+            class="transition-transform duration-300 group-hover:translate-x-0.5"
+          />
         </NuxtLink>
 
         <!-- HEADING -->
@@ -39,7 +62,6 @@ const technologies = [
         >
           Build something
           <br />
-
           <span
             class="bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400 bg-clip-text text-transparent"
           >
@@ -56,29 +78,34 @@ const technologies = [
         </p>
 
         <!-- SEARCH -->
-        <div class="mx-auto mt-9 max-w-2xl">
+        <form class="mx-auto mt-9 max-w-2xl" @submit.prevent="handleSearch">
           <div
-            class="flex flex-col gap-2 rounded-2xl border border-[var(--stackora-border)] bg-[var(--stackora-surface)] p-2 shadow-lg shadow-slate-900/[0.04] sm:flex-row"
+            class="flex flex-col gap-2 rounded-2xl border border-[var(--stackora-border)] bg-[var(--stackora-surface)] p-2 shadow-lg shadow-slate-900/[0.04] transition-all duration-300 focus-within:border-emerald-500/50 focus-within:shadow-xl focus-within:shadow-emerald-500/[0.06] sm:flex-row"
           >
             <UInput
+              v-model="searchQuery"
               icon="i-lucide-search"
               placeholder="What are you looking for?"
               variant="none"
               size="xl"
               class="min-w-0 flex-1"
+              autocomplete="off"
             />
 
             <UButton
-              to="/explore"
+              type="submit"
               color="primary"
               size="xl"
               trailing-icon="i-lucide-arrow-right"
-              class="justify-center"
+              class="stackora-button px-7"
             >
               Explore Products
             </UButton>
           </div>
-        </div>
+          <p class="mt-3 text-left text-xs text-[var(--stackora-text-muted)]">
+            Try searching for templates, dashboards, UI kits, or developer tools.
+          </p>
+        </form>
 
         <!-- TECHNOLOGIES -->
         <div class="mt-8">
@@ -89,16 +116,23 @@ const technologies = [
           </p>
 
           <div class="flex flex-wrap justify-center gap-2">
-            <UBadge
+            <button
               v-for="technology in technologies"
               :key="technology"
-              color="neutral"
-              variant="outline"
-              size="lg"
-              class="rounded-full px-3 py-1.5"
+              type="button"
+              class="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+              :aria-label="`Explore ${technology} products`"
+              @click="exploreTechnology(technology)"
             >
-              {{ technology }}
-            </UBadge>
+              <UBadge
+                color="neutral"
+                variant="outline"
+                size="lg"
+                class="cursor-pointer rounded-full px-3 py-1.5 transition-all duration-200 hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/40 dark:hover:text-emerald-400"
+              >
+                {{ technology }}
+              </UBadge>
+            </button>
           </div>
         </div>
 
@@ -132,13 +166,17 @@ const technologies = [
             </div>
 
             <!-- PREVIEW IMAGE -->
-            <div class="overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-900">
+            <NuxtLink
+              to="/explore"
+              aria-label="Explore Stackora marketplace"
+              class="group block overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-900"
+            >
               <img
                 src="/images/home/hero-showcase.png"
                 alt="Stackora digital product marketplace preview"
-                class="aspect-[16/9] w-full object-cover"
+                class="aspect-[16/9] w-full object-cover transition-transform duration-700 group-hover:scale-[1.015]"
               />
-            </div>
+            </NuxtLink>
           </div>
 
           <!-- FLOATING LABEL -->

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import BaseNavbar from "~/components/layout/BaseNavbar.vue";
 import BaseFooter from "~/components/layout/BaseFooter.vue";
+import BaseBackToTop from "~/components/base/BaseBackToTop.vue";
 </script>
 
 <template>
@@ -12,5 +13,7 @@ import BaseFooter from "~/components/layout/BaseFooter.vue";
     </main>
 
     <BaseFooter />
+
+    <BaseBackToTop />
   </div>
 </template>

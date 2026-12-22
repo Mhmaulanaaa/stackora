@@ -24,7 +24,7 @@ const categories = [
 </script>
 
 <template>
-  <section class="bg-[var(--stackora-surface-muted)] py-16 md:py-20">
+  <section class="py-16 md:py-20">
     <UContainer>
       <div class="mb-8">
         <p class="text-sm font-semibold text-emerald-600">EXPLORE COLLECTIONS</p>
