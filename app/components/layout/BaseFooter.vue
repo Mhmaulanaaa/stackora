@@ -16,18 +16,52 @@
         <div>
           <h3 class="font-semibold">Marketplace</h3>
           <div class="mt-4 flex flex-col gap-3 text-sm text-[var(--stackora-text-muted)]">
-            <NuxtLink to="/explore">Explore Products</NuxtLink>
-            <NuxtLink to="/categories">Categories</NuxtLink>
+            <NuxtLink
+              to="/explore"
+              class="transition-colors duration-200 hover:text-emerald-600 dark:hover:text-emerald-400"
+            >
+              Explore Products
+            </NuxtLink>
+
+            <NuxtLink
+              to="/categories"
+              class="transition-colors duration-200 hover:text-emerald-600 dark:hover:text-emerald-400"
+            >
+              Categories
+            </NuxtLink>
           </div>
         </div>
 
         <div>
           <h3 class="font-semibold">Company</h3>
           <div class="mt-4 flex flex-col gap-3 text-sm text-[var(--stackora-text-muted)]">
-            <NuxtLink to="/about">About Us</NuxtLink>
-            <NuxtLink to="/contact">Contact</NuxtLink>
-            <NuxtLink to="/terms">Terms & Conditions</NuxtLink>
-            <NuxtLink to="/privacy">Privacy Policy</NuxtLink>
+            <NuxtLink
+              to="/about"
+              class="transition-colors duration-200 hover:text-emerald-600 dark:hover:text-emerald-400"
+            >
+              About Us
+            </NuxtLink>
+
+            <NuxtLink
+              to="/contact"
+              class="transition-colors duration-200 hover:text-emerald-600 dark:hover:text-emerald-400"
+            >
+              Contact
+            </NuxtLink>
+
+            <NuxtLink
+              to="/terms-conditions"
+              class="transition-colors duration-200 hover:text-emerald-600 dark:hover:text-emerald-400"
+            >
+              Terms & Conditions
+            </NuxtLink>
+
+            <NuxtLink
+              to="/privacy-policy"
+              class="transition-colors duration-200 hover:text-emerald-600 dark:hover:text-emerald-400"
+            >
+              Privacy Policy
+            </NuxtLink>
           </div>
         </div>
       </div>

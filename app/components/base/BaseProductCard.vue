@@ -1,28 +1,9 @@
 <script setup lang="ts">
 import type { Product } from "~/types/product";
-export interface ProductCardData {
-  id: number;
-  name: string;
-  slug: string;
-  description: string;
-  category: string;
-  technologies: string[];
-  type: "free" | "premium";
-  price?: number;
-  thumbnail?: string;
-}
 
 defineProps<{
   product: Product;
 }>();
-
-const formatPrice = (price: number) => {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: 0,
-  }).format(price);
-};
 </script>
 
 <template>
@@ -53,7 +34,7 @@ const formatPrice = (price: number) => {
       </div>
 
       <div class="absolute left-3 top-3">
-        <UBadge :color="product.type === 'free' ? 'success' : 'warning'" variant="solid">
+        <UBadge :color="product.type === 'Free' ? 'success' : 'warning'" variant="solid">
           {{ product.type.toUpperCase() }}
         </UBadge>
       </div>
@@ -67,7 +48,7 @@ const formatPrice = (price: number) => {
         </p>
 
         <h3
-          class="mt-1 font-semibold text-[var(--stackora-text)] group-hover:text-emerald-600"
+          class="mt-1 font-semibold text-[var(--stackora-text)] transition-colors group-hover:text-emerald-600"
         >
           {{ product.name }}
         </h3>
@@ -92,7 +73,7 @@ const formatPrice = (price: number) => {
         class="flex items-center justify-between border-t border-[var(--stackora-border)] pt-3"
       >
         <span class="font-bold text-[var(--stackora-text)]">
-          <template v-if="product.type === 'free'"> Free </template>
+          <template v-if="product.type === 'Free'"> Free </template>
 
           <template v-else>
             <span class="text-sm font-medium text-[var(--stackora-text-muted)]">

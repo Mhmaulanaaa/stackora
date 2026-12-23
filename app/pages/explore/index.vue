@@ -1,18 +1,8 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import BaseProductCard from "~/components/base/BaseProductCard.vue";
-
-interface Product {
-  id: number;
-  name: string;
-  slug: string;
-  description: string;
-  category: string;
-  technologies: string[];
-  type: "free" | "premium";
-  price?: number;
-  thumbnail?: string;
-}
+import { products } from "~/data/products";
+import type { Product } from "~/types/product";
 
 const searchQuery = ref("");
 const selectedCategory = ref("All");
@@ -45,55 +35,16 @@ const technologies = [
 
 const productTypes = [
   { label: "All Products", value: "All" },
-  { label: "Free", value: "free" },
-  { label: "Premium", value: "premium" },
+  { label: "Free", value: "Free" },
+  { label: "Premium", value: "Premium" },
 ];
 
-const products: Product[] = [
-  {
-    id: 1,
-    name: "Modern Admin Dashboard",
-    slug: "modern-admin-dashboard",
-    description: "A clean and powerful dashboard template for modern web applications.",
-    category: "Admin Dashboards",
-    technologies: ["Nuxt", "Tailwind CSS"],
-    type: "free",
-  },
-  {
-    id: 2,
-    name: "E-commerce Starter Kit",
-    slug: "ecommerce-starter-kit",
-    description:
-      "A modern storefront starter kit designed for scalable online businesses.",
-    category: "Website Templates",
-    technologies: ["Next.js", "TypeScript"],
-    type: "premium",
-  },
-  {
-    id: 3,
-    name: "Portfolio Website",
-    slug: "portfolio-website",
-    description: "A minimal and elegant portfolio template for creative professionals.",
-    category: "Website Templates",
-    technologies: ["HTML", "SCSS"],
-    type: "free",
-  },
-  {
-    id: 4,
-    name: "SaaS Landing Page",
-    slug: "saas-landing-page",
-    description: "A conversion-focused landing page for SaaS products and startups.",
-    category: "Landing Pages",
-    technologies: ["Vue.js", "Tailwind CSS"],
-    type: "premium",
-  },
-];
-
-const filteredProducts = computed(() => {
+const filteredProducts = computed<Product[]>(() => {
   let result = [...products];
 
   const keyword = searchQuery.value.trim().toLowerCase();
 
+  // SEARCH FILTER
   if (keyword) {
     result = result.filter((product) => {
       const searchableContent = [
@@ -109,20 +60,24 @@ const filteredProducts = computed(() => {
     });
   }
 
+  // CATEGORY FILTER
   if (selectedCategory.value !== "All") {
     result = result.filter((product) => product.category === selectedCategory.value);
   }
 
+  // TECHNOLOGY FILTER
   if (selectedTechnology.value !== "All") {
     result = result.filter((product) =>
       product.technologies.includes(selectedTechnology.value)
     );
   }
 
+  // PRODUCT TYPE FILTER
   if (selectedType.value !== "All") {
     result = result.filter((product) => product.type === selectedType.value);
   }
 
+  // SORTING
   if (sortBy.value === "name") {
     result.sort((a, b) => a.name.localeCompare(b.name));
   }
@@ -130,7 +85,8 @@ const filteredProducts = computed(() => {
   if (sortBy.value === "free") {
     result.sort((a, b) => {
       if (a.type === b.type) return 0;
-      return a.type === "free" ? -1 : 1;
+
+      return a.type === "Free" ? -1 : 1;
     });
   }
 
@@ -154,7 +110,7 @@ const resetFilters = () => {
   sortBy.value = "featured";
 };
 
-// Sinkronisasi pencarian dari Hero Section
+// SINKRONISASI PENCARIAN DARI HERO SECTION
 watch(
   () => route.query.q,
   (value) => {
@@ -163,7 +119,7 @@ watch(
   { immediate: true }
 );
 
-// Sinkronisasi filter teknologi dari Hero Section
+// SINKRONISASI FILTER TEKNOLOGI DARI HERO SECTION
 watch(
   () => route.query.technology,
   (value) => {
@@ -230,9 +186,9 @@ useSeoMeta({
 
                 <UButton
                   color="primary"
-                  size="xl"
+                  size="lg"
                   trailing-icon="i-lucide-arrow-right"
-                  class="justify-center"
+                  class="stackora-button justify-center"
                   @click="selectedCategory = 'All'"
                 >
                   Explore Products

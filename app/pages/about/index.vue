@@ -110,6 +110,7 @@ useSeoMeta({
               color="primary"
               size="xl"
               trailing-icon="i-lucide-arrow-up-right"
+              class="stackora-button px-7"
             >
               Explore Marketplace
             </UButton>
@@ -359,6 +360,7 @@ useSeoMeta({
             color="neutral"
             size="xl"
             trailing-icon="i-lucide-arrow-up-right"
+            class="stackora-button px-7"
           >
             Explore Stackora
           </UButton>
