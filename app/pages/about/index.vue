@@ -425,14 +425,6 @@ useSeoMeta({
   letter-spacing: 0.17em;
 }
 
-.about-eyebrow span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
-}
-
 .about-hero h1 {
   max-width: 620px;
   margin-top: 24px;

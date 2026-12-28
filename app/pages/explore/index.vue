@@ -10,6 +10,24 @@ const selectedTechnology = ref("All");
 const selectedType = ref("All");
 const sortBy = ref("featured");
 
+const sortOptions = [
+  {
+    label: "Featured",
+    value: "featured",
+    icon: "i-lucide-sparkles",
+  },
+  {
+    label: "Name A–Z",
+    value: "name",
+    icon: "i-lucide-arrow-down-a-z",
+  },
+  {
+    label: "Free first",
+    value: "free",
+    icon: "i-lucide-gift",
+  },
+];
+
 const route = useRoute();
 
 const categories = [
@@ -231,13 +249,28 @@ useSeoMeta({
           </div>
 
           <div class="explore-sort">
-            <label for="product-sort">Sort by</label>
+            <label>
+              <UIcon name="i-lucide-arrow-down-wide-narrow" />
+              Sort by
+            </label>
 
-            <select id="product-sort" v-model="sortBy">
-              <option value="featured">Featured</option>
-              <option value="name">Name A–Z</option>
-              <option value="free">Free first</option>
-            </select>
+            <USelect
+              id="product-sort"
+              v-model="sortBy"
+              :items="sortOptions"
+              value-key="value"
+              size="lg"
+              color="neutral"
+              variant="outline"
+              trailing-icon="i-lucide-chevron-down"
+              selected-icon="i-lucide-check"
+              :content="{
+                align: 'end',
+                side: 'bottom',
+                sideOffset: 8,
+              }"
+              class="w-44"
+            />
           </div>
         </div>
 
@@ -468,25 +501,66 @@ useSeoMeta({
 }
 
 .explore-sort label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: var(--stackora-text-muted);
   font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.explore-sort select {
-  min-width: 145px;
-  height: 40px;
-  padding: 0 34px 0 12px;
-  border: 1px solid var(--stackora-border);
-  border-radius: 10px;
-  background-color: var(--stackora-surface);
-  color: var(--stackora-text);
-  font-size: 13px;
+.explore-sort label :deep(svg) {
+  width: 16px;
+  height: 16px;
+}
+
+.explore-sort :deep(button) {
+  min-width: 160px;
+  height: 44px;
+  border-radius: 12px;
+  font-weight: 600;
+
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+
+  transition: all 0.2s ease;
+}
+
+.explore-sort :deep(button:hover) {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+}
+
+@media (max-width: 640px) {
+  .explore-sort {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .explore-sort :deep(button) {
+    min-width: 150px;
+  }
+}
+
+/* Hilangkan shadow hitam saat select focus / selected */
+.explore-sort :deep(button:focus),
+.explore-sort :deep(button:focus-visible),
+.explore-sort :deep(button[data-state="open"]) {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+}
+
+/* Hilangkan ring/shadow bawaan Nuxt UI */
+.explore-sort :deep(button) {
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
   outline: none;
-  cursor: pointer;
 }
 
-.explore-sort select:focus {
-  border-color: #059669;
+/* Tetap pertahankan hover emerald */
+.explore-sort :deep(button:hover) {
+  border-color: rgba(16, 185, 129, 0.5);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08) !important;
 }
 
 /* =========================================

@@ -27,9 +27,23 @@ const categories = [
   <section class="py-16 md:py-20">
     <UContainer>
       <div class="mb-8">
-        <p class="text-sm font-semibold text-emerald-600">EXPLORE COLLECTIONS</p>
+        <div>
+          <div class="flex items-center gap-2">
+            <p class="text-xs font-bold tracking-[0.15em] text-[var(--stackora-primary)]">
+              EXPLORE COLLECTIONS
+            </p>
+          </div>
 
-        <h2 class="mt-2 text-2xl font-bold md:text-3xl">Browse by Category</h2>
+          <h2
+            class="mt-3 text-2xl font-bold tracking-tight text-[var(--stackora-text)] md:text-3xl"
+          >
+            Browse by Category
+          </h2>
+
+          <p class="mt-2 text-sm text-[var(--stackora-text-muted)]">
+            Discover resources across various categories to kickstart your next project.
+          </p>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

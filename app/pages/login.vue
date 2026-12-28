@@ -143,9 +143,9 @@ const handleLogin = () => {
 
         <p class="auth-terms">
           By continuing, you agree to Stackora's
-          <NuxtLink to="/terms">Terms of Service</NuxtLink>
+          <NuxtLink to="/termsservice">Terms of Service</NuxtLink>
           and
-          <NuxtLink to="/privacy">Privacy Policy</NuxtLink>.
+          <NuxtLink to="/privacypolicy">Privacy Policy</NuxtLink>.
         </p>
       </div>
     </section>

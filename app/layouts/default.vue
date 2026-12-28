@@ -7,13 +7,10 @@ import BaseBackToTop from "~/components/base/BaseBackToTop.vue";
 <template>
   <div class="flex min-h-screen flex-col">
     <BaseNavbar />
-
     <main class="flex-1">
       <slot />
     </main>
-
     <BaseFooter />
-
     <BaseBackToTop />
   </div>
 </template>

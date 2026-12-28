@@ -4,7 +4,7 @@ const email = ref("");
 const subject = ref("");
 const message = ref("");
 
-const contactEmail = "hello@your-domain.com";
+const contactEmail = "hello@stackora.com";
 
 const handleSubmit = () => {
   const mailSubject = encodeURIComponent(subject.value || "Contact from Stackora");
@@ -279,7 +279,7 @@ useSeoMeta({
                   v-model="name"
                   placeholder="John Doe"
                   icon="i-lucide-user"
-                  size="xl"
+                  size="lg"
                   class="w-full"
                   required
                 />
@@ -296,7 +296,7 @@ useSeoMeta({
                   type="email"
                   placeholder="john@example.com"
                   icon="i-lucide-mail"
-                  size="xl"
+                  size="lg"
                   class="w-full"
                   required
                 />
@@ -314,7 +314,7 @@ useSeoMeta({
                 v-model="subject"
                 placeholder="How can we help you?"
                 icon="i-lucide-pencil"
-                size="xl"
+                size="lg"
                 class="w-full"
                 required
               />
@@ -341,7 +341,7 @@ useSeoMeta({
             <div class="border-t border-[var(--stackora-border)] pt-6">
               <UButton
                 type="submit"
-                size="xl"
+                size="lg"
                 trailing-icon="i-lucide-arrow-right"
                 class="stackora-button w-full sm:w-auto"
               >

@@ -184,9 +184,9 @@ const handleRegister = () => {
             <input v-model="agreeToTerms" type="checkbox" required />
             <span>
               I agree to the
-              <NuxtLink to="/terms">Terms of Service</NuxtLink>
+              <NuxtLink to="/termsservice">Terms of Service</NuxtLink>
               and
-              <NuxtLink to="/privacy">Privacy Policy</NuxtLink>.
+              <NuxtLink to="/privacypolicy">Privacy Policy</NuxtLink>.
             </span>
           </label>
 

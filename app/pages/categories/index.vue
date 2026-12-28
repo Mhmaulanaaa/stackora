@@ -113,10 +113,7 @@ useSeoMeta({
       <!-- HERO -->
       <section class="categories-hero">
         <div class="categories-hero-content">
-          <div class="categories-eyebrow">
-            <span class="categories-eyebrow-dot" />
-            EXPLORE THE COLLECTION
-          </div>
+          <div class="categories-eyebrow">EXPLORE THE COLLECTION</div>
 
           <h1>
             Find the right resources

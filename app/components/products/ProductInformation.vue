@@ -82,14 +82,25 @@ const formatPrice = (price: number) =>
         color="primary"
         size="xl"
         trailing-icon="i-lucide-external-link"
-        class="stackora-button flex-1"
+        class="stackora-button flex-1 justify-center"
       >
         Live Preview
       </UButton>
 
-      <UButton color="neutral" variant="outline" size="xl" disabled class="flex-1">
-        <UIcon name="i-lucide-download" class="size-4" />
-        {{ product.type === "Free" ? "Download Coming Soon" : "Coming Soon" }}
+      <UButton
+        color="neutral"
+        variant="outline"
+        size="xl"
+        :class="[
+          'source-button flex-1 justify-center',
+          product.type === 'Free' ? 'source-button-free' : 'source-button-premium',
+        ]"
+      >
+        <UIcon
+          :name="product.type === 'Free' ? 'i-lucide-download' : 'i-lucide-clock-3'"
+          class="size-4"
+        />
+        {{ product.type === "Free" ? "Download Code" : "Coming Soon" }}
       </UButton>
     </div>
 
@@ -117,3 +128,40 @@ const formatPrice = (price: number) =>
     </div>
   </div>
 </template>
+<style scoped>
+.source-button {
+  height: 48px;
+  border-radius: 12px;
+  font-weight: 650;
+  transition: all 0.25s ease;
+  opacity: 1 !important;
+}
+
+/* Free Product */
+.source-button-free {
+  color: #059669 !important;
+  background: rgba(16, 185, 129, 0.06) !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+}
+
+.source-button-free :deep(svg) {
+  color: #059669;
+}
+
+.source-button-free:hover {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+}
+
+/* Premium Product */
+.source-button-premium {
+  color: var(--stackora-text-muted) !important;
+  background: var(--stackora-surface) !important;
+  border-color: var(--stackora-border) !important;
+  cursor: not-allowed;
+}
+
+.source-button-premium :deep(svg) {
+  color: var(--stackora-text-muted);
+}
+</style>

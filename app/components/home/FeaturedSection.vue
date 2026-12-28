@@ -17,7 +17,6 @@ const featuredProducts = computed(() =>
       <div class="mb-8 flex items-end justify-between gap-4">
         <div>
           <div class="flex items-center gap-2">
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             <p class="text-xs font-bold tracking-[0.15em] text-[var(--stackora-primary)]">
               HANDPICKED RESOURCES
             </p>
