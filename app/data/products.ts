@@ -585,6 +585,377 @@ export const products: Product[] = [
         thumbnail:
             "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1400&q=85",
     }),
+
+
+    // ==========================================
+    // E-COMMERCE
+    // ==========================================
+    createProduct({
+        id: 25,
+        slug: "modern-fashion-store",
+        name: "Modern Fashion Store",
+        tagline: "A stylish storefront for modern fashion brands.",
+        description:
+            "A premium fashion ecommerce template featuring elegant product displays, collection pages, product details, and a seamless shopping experience for modern clothing brands.",
+        category: "E-commerce",
+        type: "Premium",
+        price: 39,
+        technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
+        features: [
+            "Modern fashion storefront",
+            "Product listing and filtering",
+            "Product detail pages",
+            "Shopping cart interface",
+            "Responsive mobile layouts",
+            "Editorial collection sections",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400&q=85",
+        previewImages: [
+            "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400&q=85",
+            "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400&q=85",
+        ],
+        isFeatured: true,
+    }),
+
+    createProduct({
+        id: 26,
+        slug: "minimal-product-store",
+        name: "Minimal Product Store",
+        tagline: "A clean shopping experience for digital and physical products.",
+        description:
+            "A minimal ecommerce website template designed for brands that value simplicity, featuring product collections, detailed product pages, and clean shopping layouts.",
+        category: "E-commerce",
+        type: "Free",
+        price: 0,
+        technologies: ["Vue.js", "Nuxt", "Tailwind CSS"],
+        features: [
+            "Minimal ecommerce homepage",
+            "Product collection grid",
+            "Product detail layout",
+            "Shopping cart interface",
+            "Responsive navigation",
+            "Reusable product cards",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400&q=85",
+    }),
+
+    createProduct({
+        id: 27,
+        slug: "organic-market-store",
+        name: "Organic Market Store",
+        tagline: "Bring your organic products online beautifully.",
+        description:
+            "A fresh and modern online grocery store template for organic food brands, local markets, and healthy lifestyle businesses.",
+        category: "E-commerce",
+        type: "Premium",
+        price: 45,
+        technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+        features: [
+            "Organic product showcase",
+            "Category-based product browsing",
+            "Product detail pages",
+            "Shopping cart and checkout layouts",
+            "Promotional banner sections",
+            "Mobile-friendly interface",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1542838132-92c53300491e?w=1400&q=85",
+    }),
+
+    // ==========================================
+    // SAAS TEMPLATES
+    // ==========================================
+    createProduct({
+        id: 28,
+        slug: "orbit-saas-platform",
+        name: "Orbit SaaS Platform",
+        tagline: "A complete interface for your next SaaS product.",
+        description:
+            "A modern SaaS application template with a polished marketing website, application dashboard, pricing pages, and account management layouts.",
+        category: "SaaS Templates",
+        type: "Premium",
+        price: 59,
+        technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Shadcn UI"],
+        features: [
+            "SaaS marketing homepage",
+            "Application dashboard",
+            "Pricing and subscription pages",
+            "Authentication layouts",
+            "User profile management",
+            "Light and dark mode",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=85",
+        isFeatured: true,
+    }),
+
+    createProduct({
+        id: 29,
+        slug: "flowtask-saas",
+        name: "FlowTask SaaS",
+        tagline: "Manage projects and teams in one workspace.",
+        description:
+            "A project management SaaS template designed for productivity platforms, featuring task boards, team workspaces, project analytics, and collaboration interfaces.",
+        category: "SaaS Templates",
+        type: "Free",
+        price: 0,
+        technologies: ["Nuxt", "Vue.js", "TypeScript", "Tailwind CSS"],
+        features: [
+            "Project overview dashboard",
+            "Task management board",
+            "Team workspace layout",
+            "Project activity timeline",
+            "Task status indicators",
+            "Responsive dashboard",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1400&q=85",
+    }),
+
+    createProduct({
+        id: 30,
+        slug: "cloudsync-saas-dashboard",
+        name: "CloudSync SaaS Dashboard",
+        tagline: "Monitor your cloud infrastructure with clarity.",
+        description:
+            "A professional SaaS dashboard interface for cloud-based applications, with infrastructure monitoring, usage analytics, service status, and account management.",
+        category: "SaaS Templates",
+        type: "Premium",
+        price: 49,
+        technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+        features: [
+            "Cloud monitoring dashboard",
+            "Infrastructure overview",
+            "Usage analytics and charts",
+            "Service status monitoring",
+            "Account management interface",
+            "Responsive application layout",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1400&q=85",
+    }),
+
+    // ==========================================
+    // DEVELOPER TOOLS
+    // ==========================================
+    createProduct({
+        id: 31,
+        slug: "devkit-developer-dashboard",
+        name: "DevKit Developer Dashboard",
+        tagline: "A powerful workspace for developer productivity.",
+        description:
+            "A developer-focused dashboard template for managing projects, API integrations, deployment activity, and development resources in one place.",
+        category: "Developer Tools",
+        type: "Premium",
+        price: 45,
+        technologies: ["Nuxt", "Vue.js", "TypeScript", "Tailwind CSS"],
+        features: [
+            "Developer overview dashboard",
+            "Project management interface",
+            "API usage monitoring",
+            "Deployment activity timeline",
+            "Code repository overview",
+            "Reusable dashboard components",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1400&q=85",
+        isFeatured: true,
+    }),
+
+    createProduct({
+        id: 32,
+        slug: "rest-api-documentation",
+        name: "REST API Documentation",
+        tagline: "Document and present your APIs professionally.",
+        description:
+            "A clean API documentation website template for developers and engineering teams, featuring endpoint references, request examples, navigation, and code snippets.",
+        category: "Developer Tools",
+        type: "Free",
+        price: 0,
+        technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
+        features: [
+            "API documentation layout",
+            "Endpoint navigation sidebar",
+            "Code snippet sections",
+            "Request and response examples",
+            "Search interface",
+            "Responsive documentation pages",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&q=85",
+    }),
+
+    createProduct({
+        id: 33,
+        slug: "nestjs-boilerplate-pro",
+        name: "NestJS Boilerplate Pro",
+        tagline: "A scalable backend foundation for modern applications.",
+        description:
+            "A structured backend starter project for building scalable REST APIs with NestJS, TypeScript, database integration, and modular application architecture.",
+        category: "Developer Tools",
+        type: "Premium",
+        price: 55,
+        technologies: ["NestJS", "TypeScript", "PostgreSQL", "Prisma"],
+        features: [
+            "Modular NestJS architecture",
+            "REST API structure",
+            "Database integration",
+            "Prisma ORM setup",
+            "Authentication foundation",
+            "Environment configuration",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1400&q=85",
+    }),
+
+    // ==========================================
+    // MOBILE UI
+    // ==========================================
+    createProduct({
+        id: 34,
+        slug: "fintrack-mobile-app",
+        name: "FinTrack Mobile App",
+        tagline: "A modern mobile banking and finance interface.",
+        description:
+            "A polished mobile finance application UI template for tracking expenses, managing budgets, monitoring transactions, and visualizing personal financial activity.",
+        category: "Mobile UI",
+        type: "Premium",
+        price: 35,
+        technologies: ["Flutter", "Dart", "Figma"],
+        features: [
+            "Mobile finance dashboard",
+            "Transaction history",
+            "Expense tracking interface",
+            "Budget management screens",
+            "Financial analytics",
+            "Modern mobile navigation",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1400&q=85",
+        isFeatured: true,
+    }),
+
+    createProduct({
+        id: 35,
+        slug: "travel-app-ui",
+        name: "Travel App UI",
+        tagline: "Design beautiful travel experiences for mobile.",
+        description:
+            "A modern travel booking mobile UI kit featuring destination discovery, hotel listings, booking flows, and travel itinerary screens.",
+        category: "Mobile UI",
+        type: "Free",
+        price: 0,
+        technologies: ["React Native", "Expo", "Figma"],
+        features: [
+            "Travel discovery screen",
+            "Destination detail pages",
+            "Hotel and accommodation listings",
+            "Booking flow interface",
+            "Travel itinerary screens",
+            "Responsive mobile layouts",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1400&q=85",
+    }),
+
+    createProduct({
+        id: 36,
+        slug: "food-delivery-mobile-ui",
+        name: "Food Delivery Mobile UI",
+        tagline: "A delicious mobile experience for food ordering.",
+        description:
+            "A complete food delivery mobile interface for restaurants and food ordering applications, featuring restaurant discovery, food menus, cart, and order tracking.",
+        category: "Mobile UI",
+        type: "Premium",
+        price: 39,
+        technologies: ["Flutter", "Dart", "Figma"],
+        features: [
+            "Restaurant discovery screen",
+            "Food category browsing",
+            "Restaurant and menu details",
+            "Shopping cart interface",
+            "Order tracking screen",
+            "User profile and order history",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1400&q=85",
+    }),
+
+    // ==========================================
+    // COMPONENTS
+    // ==========================================
+    createProduct({
+        id: 37,
+        slug: "shadcn-dashboard-components",
+        name: "Shadcn Dashboard Components",
+        tagline: "Beautiful reusable components for dashboard interfaces.",
+        description:
+            "A collection of modern dashboard components designed to accelerate development, including cards, tables, charts, navigation elements, and form layouts.",
+        category: "Components",
+        type: "Premium",
+        price: 29,
+        technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Shadcn UI"],
+        features: [
+            "Dashboard statistic cards",
+            "Reusable data tables",
+            "Chart and analytics components",
+            "Sidebar navigation",
+            "Form and input components",
+            "Dark mode support",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1558655146-d09347e92766?w=1400&q=85",
+        isFeatured: true,
+    }),
+
+    createProduct({
+        id: 38,
+        slug: "vue-ui-component-library",
+        name: "Vue UI Component Library",
+        tagline: "Build Vue applications with reusable UI elements.",
+        description:
+            "A flexible Vue component collection featuring reusable buttons, form controls, navigation elements, cards, dialogs, and interactive interface patterns.",
+        category: "Components",
+        type: "Free",
+        price: 0,
+        technologies: ["Vue.js", "Nuxt", "TypeScript", "Tailwind CSS"],
+        features: [
+            "Reusable button components",
+            "Form and input elements",
+            "Navigation components",
+            "Cards and content layouts",
+            "Modal and dialog patterns",
+            "Consistent design system",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=1400&q=85",
+    }),
+
+    createProduct({
+        id: 39,
+        slug: "motion-animation-library",
+        name: "Motion Animation Library",
+        tagline: "Add delightful interactions to modern websites.",
+        description:
+            "A curated collection of reusable animation patterns and interactive components for creating engaging web experiences with smooth transitions and micro-interactions.",
+        category: "Components",
+        type: "Premium",
+        price: 25,
+        technologies: ["React", "Vue.js", "TypeScript", "GSAP", "Tailwind CSS"],
+        features: [
+            "Animated hero sections",
+            "Scroll-based animations",
+            "Interactive hover effects",
+            "Page transition patterns",
+            "Reusable motion components",
+            "Smooth micro-interactions",
+        ],
+        thumbnail:
+            "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=1400&q=85",
+    }),
+
 ];
 
 // ==========================================
