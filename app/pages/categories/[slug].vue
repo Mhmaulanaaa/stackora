@@ -73,7 +73,6 @@ useSeoMeta({
           { label: category.name },
         ]"
       />
-
       <!-- Category Hero -->
       <section class="mt-10">
         <div

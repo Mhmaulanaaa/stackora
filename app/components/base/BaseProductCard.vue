@@ -1,5 +1,36 @@
 <script setup lang="ts">
 import type { Product } from "~/types/product";
+const technologyIcons: Record<string, string> = {
+  HTML: "i-simple-icons-html5",
+  CSS: "i-simple-icons-css",
+  JavaScript: "i-simple-icons-javascript",
+  TypeScript: "i-simple-icons-typescript",
+  Vue: "i-simple-icons-vuedotjs",
+  "Vue.js": "i-simple-icons-vuedotjs",
+  Nuxt: "i-simple-icons-nuxt",
+  React: "i-simple-icons-react",
+  "Next.js": "i-simple-icons-nextdotjs",
+  NestJS: "i-simple-icons-nestjs",
+  "Node.js": "i-simple-icons-nodedotjs",
+  "Tailwind CSS": "i-simple-icons-tailwindcss",
+  Tailwind: "i-simple-icons-tailwindcss",
+  SCSS: "i-simple-icons-sass",
+  Sass: "i-simple-icons-sass",
+  Figma: "i-simple-icons-figma",
+  Bootstrap: "i-simple-icons-bootstrap",
+  Flutter: "i-simple-icons-flutter",
+  Dart: "i-simple-icons-dart",
+  "React Native": "i-simple-icons-react",
+  Shopify: "i-simple-icons-shopify",
+  Supabase: "i-simple-icons-supabase",
+  Firebase: "i-simple-icons-firebase",
+  PostgreSQL: "i-simple-icons-postgresql",
+  MongoDB: "i-simple-icons-mongodb",
+  Prisma: "i-simple-icons-prisma",
+  Docker: "i-simple-icons-docker",
+  Python: "i-simple-icons-python",
+  Laravel: "i-simple-icons-laravel",
+};
 
 defineProps<{
   product: Product;
@@ -58,15 +89,19 @@ defineProps<{
         </p>
       </div>
 
-      <div class="flex flex-wrap gap-1.5">
-        <UBadge
+      <div class="flex flex-wrap gap-2">
+        <div
           v-for="technology in product.technologies"
           :key="technology"
-          color="neutral"
-          variant="subtle"
+          class="product-tech-badge"
         >
-          {{ technology }}
-        </UBadge>
+          <UIcon
+            :name="technologyIcons[technology] || 'i-lucide-code-2'"
+            class="product-tech-icon"
+          />
+
+          <span>{{ technology }}</span>
+        </div>
       </div>
 
       <div
@@ -90,3 +125,46 @@ defineProps<{
     </div>
   </NuxtLink>
 </template>
+<style scoped>
+.product-tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid var(--stackora-border);
+  border-radius: 8px;
+  background: var(--stackora-surface);
+  color: var(--stackora-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.product-tech-icon {
+  width: 14px;
+  height: 14px;
+  opacity: 0.75;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.product-tech-badge:hover {
+  color: #059669;
+  border-color: rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.08);
+}
+
+.product-tech-badge:hover .product-tech-icon {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.dark .product-tech-badge:hover {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.1);
+}
+</style>
